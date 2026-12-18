@@ -18,7 +18,7 @@ let (>>=) = Lwt.(>>=)
 
 module String_set = Set.Make(String)
 
-let version = "%%VERSION%%"
+let version = UTOP_VERSION
 
 (* +-----------------------------------------------------------------+
    | History                                                         |

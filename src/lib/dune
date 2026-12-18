@@ -7,6 +7,7 @@
    xdg zed)
  (preprocess
   (action
-   (run %{bin:cppo} -V OCAML:%{ocaml_version} %{input-file}))))
+   (run %{bin:cppo} -V OCAML:%{ocaml_version} -D
+     "UTOP_VERSION \"%{version:utop}\"" %{input-file}))))
 
 (ocamllex uTop_lexer)
