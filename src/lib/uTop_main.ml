@@ -1003,6 +1003,8 @@ module Emacs(M : sig end) = struct
 
   let process_input add_to_history eos_is_error =
     let input = read_data () in
+    (* Toploop does that: *)
+    Location.reset ();
     let input_zed= Zed_string.unsafe_of_utf8 input in
     let result, warnings = parse_and_check input ~eos_is_error in
     match result with
@@ -1026,6 +1028,8 @@ module Emacs(M : sig end) = struct
 
   let process_input_multi () =
     let input = read_data () in
+    (* Toploop does that: *)
+    Location.reset ();
     let result, warnings = parse_input_multi input in
     let typecheck phrase =
       match UTop.check_phrase phrase with

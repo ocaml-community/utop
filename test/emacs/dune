@@ -1,0 +1,16 @@
+; Every error reported in -emacs mode must come with its offsets, not just
+; the first one of the session.
+
+(rule
+ (deps
+  (package utop)
+  input.txt)
+ (action
+  (with-stdout-to
+   accept.out
+   (system "%{bin:utop} -emacs < input.txt | grep '^accept'"))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff accept.expected accept.out)))
