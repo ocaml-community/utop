@@ -1,0 +1,15 @@
+input:
+data:let bad = 1 + "two";;
+end:
+input:
+data:let bad = 1 + "two";;
+end:
+input:
+data:let ok = 1;;
+end:
+input:
+data:let bad = 1 + "two";;
+end:
+input-multi:
+data:let bad = 1 + "two";;
+end:
